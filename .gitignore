@@ -18,3 +18,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Railway
+.railway/
+
+# Environment variables (use .env.example as template)
+.env

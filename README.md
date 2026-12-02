@@ -31,3 +31,55 @@ $env:GROQ_API_KEY="your_groq_key"
 $env:GEMINI_API_KEY="your_gemini_key"
 $env:RAILSWITCH_MODELS="qwen/qwen3.8-27b,gemini-3.5-flash-lite"
 python run_pipeline.py
+```
+
+## 🚀 Deploy to Railway.app
+
+Deploy this benchmark to the cloud in minutes:
+
+```powershell
+# Quick deployment
+.\deploy.ps1
+```
+
+Or see detailed instructions in:
+- **Quick Start**: [`RAILWAY_QUICKSTART.md`](RAILWAY_QUICKSTART.md) ⭐
+- **Full Guide**: [`DEPLOYMENT.md`](DEPLOYMENT.md)
+- **Architecture**: [`ARCHITECTURE.md`](ARCHITECTURE.md)
+
+## Project Structure
+
+```
+RailSwitch/
+├── src/
+│   ├── generator/        # Topology & switch logic
+│   ├── renderer/         # Schematic & realistic views
+│   └── evaluation/       # Ground truth & model evaluation
+├── data/
+│   ├── topologies/       # 60+ railway configurations
+│   ├── generated/        # Rendered images (dual-view)
+│   └── annotations/      # Questions & ground truth
+├── run_pipeline.py       # End-to-end execution
+└── deploy.ps1           # Railway deployment script
+```
+
+## Documentation
+
+### 📖 Main Documentation
+- [`README.md`](README.md) - This file (overview & results)
+
+### 🚀 Deployment Documentation
+- ⭐ [`START_HERE.md`](START_HERE.md) - **Start here!** Navigation hub
+- [`RAILWAY_QUICKSTART.md`](RAILWAY_QUICKSTART.md) - Deploy in 3 steps
+- [`DEPLOYMENT.md`](DEPLOYMENT.md) - Complete deployment guide
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) - System architecture
+- [`DEPLOYMENT_OPTIONS.md`](DEPLOYMENT_OPTIONS.md) - Platform comparison
+- [`DEPLOYMENT_SUMMARY.md`](DEPLOYMENT_SUMMARY.md) - Checklist & summary
+- [`DEPLOYMENT_FILES.md`](DEPLOYMENT_FILES.md) - File explanations
+- [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) - Command reference
+
+### 🔧 Configuration
+- [`requirements.txt`](requirements.txt) - Python dependencies
+- [`.env.example`](.env.example) - Environment variables template
+- [`deploy.ps1`](deploy.ps1) - Automated deployment script
+- [`verify_deployment.py`](verify_deployment.py) - Pre-deployment check

@@ -1,0 +1,17 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "pip install -r requirements.txt"
+
+[deploy]
+startCommand = "python run_pipeline.py"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+healthcheckPath = ""
+healthcheckTimeout = 300
+
+[environment]
+# These will be set via Railway dashboard or CLI
+# GROQ_API_KEY = ""
+# GEMINI_API_KEY = ""
+# RAILSWITCH_MODELS = "qwen/qwen3.8-27b,gemini-3.5-flash-lite"
+# PYTHONPATH = "."
