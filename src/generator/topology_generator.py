@@ -50,3 +50,54 @@ def generate_diverse_topologies():
 
 if __name__ == "__main__":
     generate_diverse_topologies()
+
+
+# ============================================================================
+# Optional Thin Wrapper for New Generation System
+# ============================================================================
+
+def generate_topology_suite(
+    out_dir=None,
+    seed=42,
+    procedural_count=10,
+    min_switches=2,
+    max_switches=8,
+    crossing_mode="compatible"
+):
+    """
+    Thin wrapper delegating to new generation modules.
+    
+    Args:
+        out_dir: Output directory (default: data/topologies)
+        seed: Random seed for determinism
+        procedural_count: Number of procedural layouts
+        min_switches: Minimum switches for procedural layouts
+        max_switches: Maximum switches for procedural layouts
+        crossing_mode: "compatible", "native", or "both"
+    """
+    import sys
+    from pathlib import Path
+    
+    # Import new modules
+    from src.generator.generate_topologies import main as gen_main
+    
+    # Build arguments
+    args = ["--seed", str(seed)]
+    
+    if out_dir:
+        args.extend(["--out-dir", str(out_dir)])
+    
+    args.extend([
+        "--procedural", str(procedural_count),
+        "--min-switches", str(min_switches),
+        "--max-switches", str(max_switches),
+        "--crossing-mode", crossing_mode,
+    ])
+    
+    # Save original argv and replace
+    original_argv = sys.argv
+    try:
+        sys.argv = ["generate_topologies.py"] + args
+        gen_main()
+    finally:
+        sys.argv = original_argv

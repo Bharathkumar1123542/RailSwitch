@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["python311", "gcc", "freetype", "libpng", "zlib"]
+
+[phases.install]
+cmds = ["pip install --upgrade pip", "pip install -r requirements.txt"]
+
+[phases.build]
+cmds = ["python -c 'import matplotlib; import PIL; print(\"Dependencies verified\")'"]
+
+[start]
+cmd = "python run_pipeline.py"
