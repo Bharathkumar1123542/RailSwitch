@@ -80,8 +80,9 @@ worker: python run_pipeline.py
 [phases.setup]
 nixPkgs = ["python311", "gcc", "freetype", "libpng", "zlib"]
 
-[phases.install]
-cmds = ["pip install --upgrade pip", "pip install -r requirements.txt"]
+# Note: [phases.install] removed to allow Nixpacks default Python setup
+# Nixpacks will automatically detect requirements.txt and run:
+# pip install -r requirements.txt
 
 [phases.build]
 cmds = ["python -c 'import matplotlib; import PIL; print(\"Dependencies verified\")'"]
@@ -93,10 +94,13 @@ cmd = "python run_pipeline.py"
 **Key features**:
 - Installs system dependencies (gcc, image libraries)
 - Verifies dependencies after installation
+- Lets Nixpacks handle Python dependency installation automatically
 - Defines build phases
 
 **When modified**: When you need additional system packages  
 **Used by**: Nixpacks builder (Railway's build system)
+
+**IMPORTANT**: Do NOT override `[phases.install]` - this breaks Nixpacks' Python setup!
 
 ---
 
@@ -104,7 +108,7 @@ cmd = "python run_pipeline.py"
 ```toml
 [build]
 builder = "NIXPACKS"
-buildCommand = "pip install -r requirements.txt"
+# buildCommand removed - Nixpacks auto-detects requirements.txt
 
 [deploy]
 startCommand = "python run_pipeline.py"
@@ -116,6 +120,7 @@ restartPolicyMaxRetries = 3
 - Builder type: NIXPACKS
 - Restart policy: Retry up to 3 times on failure
 - Health check timeout: 300 seconds
+- Nixpacks auto-detects and installs from requirements.txt
 
 **When modified**: When changing deployment behavior  
 **Used by**: Railway deployment system
@@ -126,8 +131,7 @@ restartPolicyMaxRetries = 3
 ```json
 {
   "build": {
-    "builder": "NIXPACKS",
-    "buildCommand": "pip install -r requirements.txt"
+    "builder": "NIXPACKS"
   },
   "deploy": {
     "startCommand": "python run_pipeline.py",
@@ -139,7 +143,7 @@ restartPolicyMaxRetries = 3
 **Purpose**: Alternative to railway.toml (JSON format)  
 **When modified**: Same as railway.toml  
 **Used by**: Railway (if railway.toml is not present)  
-**Note**: You only need ONE of railway.toml or railway-config.json
+**Note**: You only need ONE of railway.toml or railway-config.json. Nixpacks auto-detects requirements.txt.
 
 ---
 

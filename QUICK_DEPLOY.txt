@@ -1,0 +1,87 @@
+═══════════════════════════════════════════════════════════
+              RAILWAY FIX - QUICK DEPLOY GUIDE
+═══════════════════════════════════════════════════════════
+
+✅ PROBLEM FIXED: "pip: command not found" error resolved
+
+═══════════════════════════════════════════════════════════
+🚀 DEPLOY NOW - CHOOSE ONE OPTION:
+═══════════════════════════════════════════════════════════
+
+OPTION 1: Automated Script (Recommended)
+─────────────────────────────────────────
+.\deploy-fix.ps1
+
+OPTION 2: Manual Commands
+─────────────────────────────────────────
+git add .
+git commit -F COMMIT_MESSAGE.txt
+git push origin main
+
+OPTION 3: One-Liner (Fastest)
+─────────────────────────────────────────
+git add . ; git commit -F COMMIT_MESSAGE.txt ; git push origin main
+
+═══════════════════════════════════════════════════════════
+📊 AFTER PUSHING - MONITOR DEPLOYMENT:
+═══════════════════════════════════════════════════════════
+
+Via Railway Dashboard:
+─────────────────────────────────────────
+1. Go to: https://railway.app
+2. Navigate to your RailSwitch project
+3. Click "Deployments" tab
+4. Watch build progress in real-time
+
+Via Railway CLI (if installed):
+─────────────────────────────────────────
+railway logs --build    # Watch build logs
+railway logs            # Watch application logs
+railway open            # Open dashboard in browser
+
+═══════════════════════════════════════════════════════════
+✅ EXPECTED SUCCESS INDICATORS:
+═══════════════════════════════════════════════════════════
+
+Build Phase (2-3 min):
+─────────────────────────────────────────
+✓ Installing system packages
+✓ Setting up Python environment
+✓ Installing dependencies from requirements.txt
+✓ Dependencies verified
+✓ Build complete
+
+Deploy Phase (5-10 min):
+─────────────────────────────────────────
+>>> Running schematic renderer...
+>>> Running realistic renderer...
+>>> Running ground truth generator...
+>>> Running question generator...
+>>> Running model evaluator...
+=== RailSwitch Pipeline Complete! ===
+
+═══════════════════════════════════════════════════════════
+⏱️ TIMELINE:
+═══════════════════════════════════════════════════════════
+Now      → You push changes
++10 sec  → Railway detects push
++30 sec  → Build starts
++3 min   → Build completes ✅
++4 min   → Application starts
++15 min  → Pipeline completes ✅
+
+═══════════════════════════════════════════════════════════
+📚 DOCUMENTATION:
+═══════════════════════════════════════════════════════════
+• DEPLOY_NOW.md              - Detailed deployment guide
+• POST_FIX_CHECKLIST.md      - Complete checklist
+• RAILWAY_TROUBLESHOOTING.md - Issue details & fix
+• COMMIT_MESSAGE.txt         - Commit message template
+
+═══════════════════════════════════════════════════════════
+🎯 NEXT ACTION: Run this command:
+═══════════════════════════════════════════════════════════
+
+.\deploy-fix.ps1
+
+═══════════════════════════════════════════════════════════

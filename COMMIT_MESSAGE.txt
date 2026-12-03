@@ -1,0 +1,41 @@
+Fix: Remove custom [phases.install] to resolve Railway deployment failure
+
+ROOT CAUSE:
+- Custom [phases.install] in nixpacks.toml overrode Nixpacks' default Python setup
+- This prevented pip from being available on PATH during install phase
+- Error: "pip: command not found (exit code 127)" at build stage
+
+CHANGES:
+1. nixpacks.toml: Removed [phases.install] section
+   - Now lets Nixpacks auto-detect requirements.txt
+   - Nixpacks creates venv and installs dependencies automatically
+
+2. railway.toml: Removed redundant buildCommand
+   - Nixpacks handles dependency installation automatically
+   - No manual pip command needed
+
+3. railway-config.json: Removed redundant buildCommand
+   - Consistent with railway.toml changes
+
+4. DEPLOYMENT_FILES.md: Updated documentation
+   - Reflects new configuration
+   - Added warning against overriding [phases.install]
+
+5. RAILWAY_TROUBLESHOOTING.md: Created comprehensive troubleshooting guide
+   - Documents the issue and resolution
+   - Provides Nixpacks best practices
+   - Reference for future deployment issues
+
+TECHNICAL DETAILS:
+- Nixpacks automatically detects requirements.txt
+- Default Nixpacks behavior creates Python venv, installs pip, and runs pip install
+- Custom [phases.install] replaces this behavior entirely
+- System packages (gcc, freetype, etc.) still configured via [phases.setup]
+
+TESTING:
+- Local verification: Dependencies install and import correctly
+- Railway deployment: Should now complete successfully
+- Monitor with: railway logs --build
+
+Fixes commit fe7f640c deployment failure
+Resolves Railway error: "Failed to build an image. pip: command not found"

@@ -1,8 +1,9 @@
 [phases.setup]
 nixPkgs = ["python311", "gcc", "freetype", "libpng", "zlib"]
 
-[phases.install]
-cmds = ["pip install --upgrade pip", "pip install -r requirements.txt"]
+# Note: [phases.install] removed to allow Nixpacks default Python setup
+# Nixpacks will automatically detect requirements.txt and run:
+# pip install -r requirements.txt
 
 [phases.build]
 cmds = ["python -c 'import matplotlib; import PIL; print(\"Dependencies verified\")'"]
